@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+{
+q:"Union Minister Jagat Prakash (J.P.) Nadda chaired the 16th Conference of the Central Council of Health and Family Welfare (CCHFW) at Vigyan Bhawan, New Delhi. During the conference, a roadmap was unveiled with the objective of reducing India's Maternal Mortality Ratio (MMR) to below 70 per one lakh live births by the year 2030. Which of the following initiatives specifically represents this roadmap?",
+options:[
+"Surakshit Matritva Aashwasan (SUMAN) Roadmap 2030",
+"Anaemia Mukt Bharat (AMB) Mission 2030",
+"Samagra Shishu Bal Swasthya Karyakram (SSBSK)",
+"Ayushman Bharat Digital Mission (ABDM)"
+],
+answer:0
+},
+
+{
+q:"The Samagra Shishu Bal Swasthya Karyakram (SSBSK), launched during the 16th Conference of the Central Council of Health and Family Welfare (CCHFW), integrates two flagship home-care programmes to provide continuous healthcare support for children from birth to five years. Which of the following combinations is correct?",
+options:[
+"Home-Based Newborn Care (HBNC) and Home-Based Care for Young Child (HBYC)",
+"Health and Wellness Centres (HWC) and Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+"Anaemia Mukt Bharat (AMB) and POSHAN Abhiyaan",
+"Mission Indradhanush and Universal Immunisation Programme (UIP)"
+],
+answer:0
+},
+
+{
+q:"Which of the following statements regarding the Central Council of Health and Family Welfare (CCHFW) is correct?",
+options:[
+"It was established in 1988 as the apex advisory body for Centre–State coordination in health and family welfare.",
+"It was established in 2005 to regulate all medical education institutions in India.",
+"It functions under the Ministry of Women and Child Development to monitor nutrition schemes.",
+"It is a statutory body constituted under the National Health Mission in 2013."
+],
+answer:0
+},
+
+{
+q:"The Ministry of Statistics and Programme Implementation (MoSPI) released a series of Sustainable Development Goals (SDG) publications on the occasion of the 20th Statistics Day. The National Indicator Framework (NIF) primarily serves which of the following purposes?",
+options:[
+"Tracking India's progress towards the Sustainable Development Goals using nationally identified indicators.",
+"Providing financial assistance to States for implementing SDG projects.",
+"Ranking all States exclusively on economic growth indicators.",
+"Monitoring only climate-related targets adopted under the Paris Agreement."
+],
+answer:0
+},
+
+{
+q:"Which of the following correctly matches the Sustainable Development Goals (SDGs) with their adoption and target years?",
+options:[
+"Adopted by the United Nations in 2015 with a target year of 2030.",
+"Adopted by the World Bank in 2016 with a target year of 2040.",
+"Adopted by the United Nations in 2010 with a target year of 2025.",
+"Adopted by the G20 in 2015 with a target year of 2035."
+],
+answer:0
+},
+
+{
+q:"The Prime Minister Family Care Tracker (PM-FCT) pilot project was launched to strengthen beneficiary identification and improve welfare delivery. Under this initiative, each child will receive a unique identity linked to which of the following?",
+options:[
+"Birth Registration Number (BRN) or Ayushman Bharat Health Account (ABHA) ID",
+"Aadhaar Number only",
+"Permanent Account Number (PAN)",
+"Universal Account Number (UAN)"
+],
+answer:0
+},
+
+{
+q:"Ayushman Bharat Health Account (ABHA), used under the PM Family Care Tracker initiative, is associated with which mission?",
+options:[
+"Ayushman Bharat Digital Mission (ABDM)",
+"National Digital Education Mission",
+"National Health Mission",
+"Digital India Programme"
+],
+answer:0
+},
+
+{
+q:"The Union Cabinet approved an additional investment commitment of Rs.30,000 crore in the National Investment and Infrastructure Fund (NIIF). Following this approval, the Government of India's total commitment to NIIF became:",
+options:[
+"Rs.60,000 crore",
+"Rs.45,000 crore",
+"Rs.75,000 crore",
+"Rs.90,000 crore"
+],
+answer:0
+},
+
+{
+q:"Which of the following statements correctly describes the National Investment and Infrastructure Fund (NIIF)?",
+options:[
+"It was established in 2015 with the Government of India serving as the anchor investor and is headquartered in Mumbai.",
+"It was established in 2014 under RBI and is headquartered in New Delhi.",
+"It was established in 2016 by SEBI and is headquartered in Gandhinagar.",
+"It was established in 2017 under NITI Aayog and is headquartered in Bengaluru."
+],
+answer:0
+},
+
+{
+q:"The Office of the Principal Scientific Adviser (OPSA) launched the Technology Readiness Level (TRL) Compass platform primarily to:",
+options:[
+"Standardise Technology Readiness Level assessment across sectors.",
+"Provide venture capital funding to technology startups.",
+"Monitor government procurement of defence equipment.",
+"Evaluate university accreditation in engineering education."
+],
+answer:0
+},
+
+{
+q:"The Office of the Principal Scientific Adviser (OPSA) signed an MoU with which organisation to facilitate technology readiness assessments and capability mapping?",
+options:[
+"Data Security Council of India (DSCI)",
+"National Informatics Centre (NIC)",
+"Centre for Development of Advanced Computing (C-DAC)",
+"National Skill Development Corporation (NSDC)"
+],
+answer:0
+},
+
+{
+q:"The Corporate Mitra Scheme, intended to create a pool of trained Corporate Mitras for supporting MSMEs, was launched through an MoU between the Ministry of Corporate Affairs (MCA) and:",
+options:[
+"Indian Institute of Technology (IIT) Madras",
+"Indian Institute of Management (IIM) Ahmedabad",
+"National Institute of Technology (NIT) Tiruchirappalli",
+"Indian Institute of Science (IISc), Bengaluru"
+],
+answer:0
+},
+
+{
+q:"Candidates successfully completing both academic and practical training under the Corporate Mitra Scheme receive:",
+options:[
+"Corporate Mitra Certification",
+"Certified MSME Consultant Licence",
+"National Corporate Governance Diploma",
+"Professional Corporate Advisor Accreditation"
+],
+answer:0
+},
+
+{
+q:"Rim of the Pacific (RIMPAC) is regarded as the world's largest multinational maritime warfare exercise. Which of the following statements is correct regarding RIMPAC?",
+options:[
+"It is hosted biennially by the United States Navy under the U.S. Pacific Fleet.",
+"It is conducted annually by NATO.",
+"It is organised every four years by the United Nations.",
+"It is hosted jointly by ASEAN member countries."
+],
+answer:0
+},
+
+{
+q:"The theme of the 30th edition of the Rim of the Pacific (RIMPAC) Exercise 2026 was:",
+options:[
+"Partners: Integrated and Prepared",
+"Together Towards Maritime Security",
+"Strength through Cooperation",
+"Secure Oceans for Sustainable Development"
+],
+answer:0
+},
+
+{
+q:"PayGlocal introduced Google Pay Card Payments on its International Payment Gateway primarily to:",
+options:[
+"Enable Indian merchants to access customers across more than 90 countries through a single integration.",
+"Provide interest-free international loans.",
+"Replace Unified Payments Interface (UPI) for domestic payments.",
+"Facilitate cryptocurrency settlements."
+],
+answer:0
+},
+
+{
+q:"PayGlocal, India's cross-border payments platform, was founded in which year?",
+options:[
+"2021",
+"2018",
+"2019",
+"2023"
+],
+answer:0
+},
+
+{
+q:"According to Reserve Bank of India (RBI) norms, an Urban Cooperative Bank (UCB) qualifies as a Tier-III bank when its deposits are:",
+options:[
+"Between Rs.1,000 crore and Rs.10,000 crore.",
+"Above Rs.10,000 crore only.",
+"Below Rs.100 crore.",
+"Between Rs.100 crore and Rs.500 crore."
+],
+answer:0
+},
+
+{
+q:"Kakinada Cooperative Town Bank attained Tier-III status after crossing which important milestone?",
+options:[
+"Total deposits exceeding Rs.2,000 crore.",
+"Net profit exceeding Rs.500 crore.",
+"Gross advances exceeding Rs.5,000 crore.",
+"Capital adequacy ratio exceeding 20%."
+],
+answer:0
+},
+
+{
+q:"At the 61st edition of the US Open Badminton 2026, India's Kidambi Srikanth finished in which position in the men's singles event?",
+options:[
+"Runner-up",
+"Champion",
+"Semi-finalist",
+"Quarter-finalist"
+],
+answer:0
+},
+
+{
+q:"Who won the men's singles title at the US Open Badminton 2026?",
+options:[
+"Su Li-yang of Chinese Taipei",
+"Kidambi Srikanth of India",
+"Viktor Axelsen of Denmark",
+"Kunlavut Vitidsarn of Thailand"
+],
+answer:0
+},
+
+{
+q:"George Russell, representing Mercedes-AMG Petronas Formula One Team, won which Formula One Grand Prix in 2026?",
+options:[
+"Austrian Grand Prix",
+"British Grand Prix",
+"Monaco Grand Prix",
+"Italian Grand Prix"
+],
+answer:0
+},
+
+{
+q:"National Statistics Day is observed every year on 29 June to commemorate the birth anniversary of:",
+options:[
+"Professor Prasanta Chandra (P.C.) Mahalanobis",
+"Professor C. Rangarajan",
+"Professor Amartya Sen",
+"Professor V.K.R.V. Rao"
+],
+answer:0
+},
+
+{
+q:"The theme of National Statistics Day 2026 was:",
+options:[
+"Unlocking the Potential of Administrative Data",
+"Statistics for Sustainable Development",
+"Digital Statistics for New India",
+"Data-driven Governance and Innovation"
+],
+answer:0
+},
+
+{
+q:"International Asteroid Day is observed annually on 30 June primarily to:",
+options:[
+"Raise awareness about asteroid impact hazards and promote international cooperation for planetary defence.",
+"Celebrate major discoveries made by space agencies.",
+"Promote commercial asteroid mining initiatives.",
+"Encourage private investment in space exploration."
+],
+answer:0
+},
+
+{
+q:"Union Minister Jagat Prakash (J.P.) Nadda launched Aarogya Setu 2.0 along with several digital health initiatives to strengthen India's Digital Public Infrastructure for Health. Aarogya Setu 2.0 has been developed under the broader progress of which flagship mission?",
+options:[
+"Ayushman Bharat Digital Mission (ABDM)",
+"National Health Mission (NHM)",
+"Digital India Programme",
+"National Digital Health Blueprint (NDHB)"
+],
+answer:0
+},
+
+{
+q:"Which of the following digital initiatives launched by the Ministry of Health and Family Welfare (MoHFW) is specifically designed as an open digital protocol to enable interoperable healthcare services under the Ayushman Bharat Digital Mission (ABDM)?",
+options:[
+"Unified Health Interface (UHI)",
+"National Health Claims Exchange (NHCX)",
+"Aarogya Setu 2.0",
+"Ayushman Sarathi WhatsApp Chatbot"
+],
+answer:0
+},
+
+{
+q:"The Ayushman Bharat Health Account (ABHA), which serves as the Digital Health ID under the Ayushman Bharat Digital Mission (ABDM), was launched in:",
+options:[
+"2021",
+"2020",
+"2019",
+"2022"
+],
+answer:0
+},
+
+{
+q:"The Ministry of Information and Broadcasting (MIB) announced the constitution of a High-Level Study Group to examine opportunities and challenges before the Indian film industry. Who was appointed as the Chairperson of this High-Level Study Group?",
+options:[
+"Prasoon Joshi",
+"Gaurav Dwivedi",
+"Ashwini Vaishnaw",
+"Rajkumar Hirani"
+],
+answer:0
+},
+
+{
+q:"The High-Level Study Group constituted by the Ministry of Information and Broadcasting (MIB) was required to submit its report within:",
+options:[
+"Three months",
+"Six months",
+"One year",
+"Forty-five days"
+],
+answer:0
+},
+
+{
+q:"The Department of Economic Affairs (DEA), Ministry of Finance, retained interest rates on Small Savings Schemes (SSS) unchanged for Q2 FY27. This marked the _____ consecutive quarter with no revision in interest rates.",
+options:[
+"9th",
+"8th",
+"10th",
+"11th"
+],
+answer:0
+},
+
+{
+q:"Which of the following Small Savings Schemes carries an interest rate of 8.20% for Q2 FY2026-27 and also qualifies for Exempt-Exempt-Exempt (EEE) tax treatment?",
+options:[
+"Sukanya Samriddhi Yojana (SSY)",
+"National Savings Certificate (NSC)",
+"Post Office Monthly Income Scheme (POMIS)",
+"Kisan Vikas Patra (KVP)"
+],
+answer:0
+},
+
+{
+q:"According to the revised interest rates applicable for Q2 FY2026-27, which Small Savings Scheme has a maturity period of 15 years?",
+options:[
+"Public Provident Fund (PPF)",
+"Senior Citizen Savings Scheme (SCSS)",
+"National Savings Certificate (NSC)",
+"Post Office Recurring Deposit (RD)"
+],
+answer:0
+},
+
+{
+q:"Which of the following Small Savings Schemes doubles the invested amount after a notified period instead of having a fixed maturity tenure?",
+options:[
+"Kisan Vikas Patra (KVP)",
+"Public Provident Fund (PPF)",
+"National Savings Certificate (NSC)",
+"Senior Citizen Savings Scheme (SCSS)"
+],
+answer:0
+},
+
+{
+q:"Union Home Minister Amit Shah launched the Foreign Contribution (Regulation) Act (FCRA) 2.0 Portal and the electronic Overseas Citizen of India (e-OCI) ecosystem based on which governance principle?",
+options:[
+"Minimum Government, Maximum Governance",
+"Sabka Saath, Sabka Vikas",
+"Digital India, Strong India",
+"Reform, Perform and Transform"
+],
+answer:0
+},
+
+{
+q:"The Foreign Contribution (Regulation) Act (FCRA), presently governing foreign contributions received by Non-Governmental Organisations (NGOs), originally came into force in:",
+options:[
+"1976",
+"1985",
+"1991",
+"2010"
+],
+answer:0
+},
+
+{
+q:"The Overseas Citizen of India (OCI) scheme, whose digital version was launched as the e-OCI ecosystem, was originally introduced in:",
+options:[
+"2005",
+"2000",
+"2010",
+"2014"
+],
+answer:0
+},
+
+{
+q:"Digital India Programme completed eleven years on 1 July 2026. Which of the following was NOT one of its three original visions?",
+options:[
+"Providing universal employment guarantee through digital platforms.",
+"Providing accessible, reliable and secure digital infrastructure.",
+"Ensuring seamless digital delivery of government services.",
+"Promoting digital literacy and citizen participation."
+],
+answer:0
+},
+
+{
+q:"The Digital India Programme, launched on 1 July 2015, is implemented under which Ministry?",
+options:[
+"Ministry of Electronics and Information Technology (MeitY)",
+"Ministry of Communications",
+"Ministry of Home Affairs",
+"Ministry of Science and Technology"
+],
+answer:0
+},
+
+{
+q:"The Ministry of Tourism signed a Memorandum of Understanding (MoU) with Google India to digitally promote tourism destinations using Artificial Intelligence (AI). The agreement was:",
+options:[
+"Non-commercial, non-binding and non-exclusive.",
+"Commercial and revenue-sharing.",
+"Legally binding with financial commitments from both sides.",
+"Limited exclusively to international tourism campaigns."
+],
+answer:0
+},
+
+{
+q:"Prime Minister Narendra Modi's official visit to Seychelles from 27–29 June 2026 coincided with the celebration of which important national milestone of Seychelles?",
+options:[
+"50 years of Independence",
+"75 years of Independence",
+"Republic Day Silver Jubilee",
+"100 years of Self-Government"
+],
+answer:0
+},
+
+{
+q:"During his official visit to Seychelles, Prime Minister Narendra Modi was conferred with which prestigious honour?",
+options:[
+"Guardian of the Blue Horizon",
+"Order of the Indian Ocean",
+"Island Friendship Medal",
+"Ocean Peace Award"
+],
+answer:0
+},
+
+{
+q:"Bank of Baroda (BoB) entered into a strategic partnership with Japan's Mizuho Bank primarily to strengthen collaboration in:",
+options:[
+"Mergers and Acquisitions (M&A) financing",
+"Retail banking",
+"Agricultural credit",
+"Digital wallet services"
+],
+answer:0
+},
+
+{
+q:"The National Payments Corporation of India (NPCI) partnered with HSBC India and JP Morgan Payments primarily to facilitate:",
+options:[
+"Real-time foreign exchange settlement for cross-border UPI transactions",
+"Domestic NEFT settlement",
+"Gold-backed digital currency transactions",
+"International SWIFT replacement"
+],
+answer:0
+},
+
+{
+q:"Which organisation serves as the parent institution of the National Payments Corporation of India (NPCI)?",
+options:[
+"Reserve Bank of India (RBI) and Indian Banks' Association (IBA)",
+"Ministry of Finance",
+"NITI Aayog",
+"SEBI"
+],
+answer:0
+},
+
+{
+q:"Himachal Pradesh recently secured eight new Geographical Indication (GI) registrations, taking the total number of GI-tagged products in the state to:",
+options:[
+"17",
+"15",
+"18",
+"20"
+],
+answer:0
+},
+
+{
+q:"The Geographical Indications (GI) Registry of India is headquartered in:",
+options:[
+"Chennai",
+"New Delhi",
+"Mumbai",
+"Kolkata"
+],
+answer:0
+},
+
+{
+q:"Reserve Bank of India (RBI) approved the appointment of Rajiv Kumar as the Part-time Chairman of which private sector bank?",
+options:[
+"HDFC Bank",
+"ICICI Bank",
+"Kotak Mahindra Bank",
+"Axis Bank"
+],
+answer:0
+},
+
+{
+q:"Ravi Shankar, who was appointed as Executive Director (ED) of the Reserve Bank of India (RBI), previously served as:",
+options:[
+"Adviser-in-Charge of the Department of Information Systems and Management (DISM)",
+"Chief General Manager of the Department of Supervision",
+"Executive Director of NABARD",
+"Principal Adviser to the Governor"
+],
+answer:0
+},
+
+{
+q:"The Competition Commission of India (CCI) approved the acquisition of a 40% stake in Nippon Life India AIF Management Limited (NIAIF) by which global entity?",
+options:[
+"DWS Group GmbH & Co. KGaA",
+"BlackRock Inc.",
+"Brookfield Asset Management",
+"Temasek Holdings"
+],
+answer:0
+},
+
+{
+q:"Kotak Mahindra Bank Limited (KMBL) announced the acquisition of Deutsche Bank's India retail, private banking and wealth management business. According to the announcement, which of the following correctly represents the value of the acquisition?",
+options:[
+"Rs.281.7 crore",
+"Rs.271.8 crore",
+"Rs.318.7 crore",
+"Rs.297.1 crore"
+],
+answer:0
+},
+
+{
+q:"The retail and wealth management business acquired by Kotak Mahindra Bank from Deutsche Bank includes approximately which of the following loan portfolios?",
+options:[
+"Rs.29,000 crore",
+"Rs.19,000 crore",
+"Rs.32,000 crore",
+"Rs.26,500 crore"
+],
+answer:0
+},
+
+{
+q:"Bharat Petroleum Corporation Limited (BPCL), a Maharatna Public Sector Undertaking (PSU), signed a share purchase agreement to acquire a 40% equity stake in Tiki Tar and Shell India Private Limited (TTSIPL). The primary objective of this acquisition is to:",
+options:[
+"Strengthen BPCL's presence in the bitumen and road infrastructure materials segment.",
+"Expand BPCL's retail LPG distribution network.",
+"Establish India's largest electric vehicle charging network.",
+"Acquire crude oil exploration assets in the Middle East."
+],
+answer:0
+},
+
+{
+q:"The Zoological Survey of India (ZSI), which celebrated its 111th Foundation Day during Animal Taxonomy Summit (ATS) 4.0, was established in:",
+options:[
+"1916",
+"1890",
+"1947",
+"1929"
+],
+answer:0
+},
+
+{
+q:"During the 111th Foundation Day celebrations of the Zoological Survey of India (ZSI), which annual publications were released?",
+options:[
+"Animal Discoveries–2025 and Plant Discoveries–2025",
+"Wildlife Census–2026 and Flora of India–2025",
+"India Biodiversity Report–2026 and Faunal Survey–2025",
+"Forest Status Report–2025 and Biodiversity Atlas–2026"
+],
+answer:0
+},
+
+{
+q:"Lieutenant General (Retired) Madan Mohan (M.M.) Lakhera, who recently passed away, had served as the Governor of which of the following Union Territories?",
+options:[
+"Puducherry and Andaman & Nicobar Islands",
+"Ladakh and Chandigarh",
+"Delhi and Lakshadweep",
+"Dadra & Nagar Haveli and Daman & Diu"
+],
+answer:0
+},
+
+{
+q:"Renowned Tamil poet Puviyarasu, who passed away recently, was a two-time recipient of which prestigious literary honour?",
+options:[
+"Sahitya Akademi Award",
+"Jnanpith Award",
+"Moortidevi Award",
+"Saraswati Samman"
+],
+answer:0
+},
+
+{
+q:"Goods and Services Tax (GST) Day is observed every year on 1 July to commemorate:",
+options:[
+"The implementation of the Goods and Services Tax (GST) regime in India in 2017.",
+"The passage of the Constitution (101st Amendment) Bill.",
+"The establishment of the GST Council.",
+"The first collection of GST revenue crossing Rs.1 lakh crore."
+],
+answer:0
+},
+
+{
+q:"The Goods and Services Tax (GST) Council, chaired by the Union Finance Minister, was established in:",
+options:[
+"2016",
+"2017",
+"2015",
+"2014"
+],
+answer:0
+},
+
+{
+q:"World Sports Journalists Day is observed every year on 2 July to commemorate the establishment of:",
+options:[
+"International Sports Press Association (AIPS)",
+"International Olympic Committee (IOC)",
+"World Anti-Doping Agency (WADA)",
+"International Sports Federation (ISF)"
+],
+answer:0
+},
+
+{
+q:"Former ISRO scientist Mylswamy Annadurai was appointed as the Chairman of the Curriculum Design Committee (CDC) for School Education by which State Government?",
+options:[
+"Tamil Nadu",
+"Karnataka",
+"Kerala",
+"Andhra Pradesh"
+],
+answer:0
+},
+
+{
+q:"The Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin) Yojana, popularly known as VB-GRAM G, has a proposed financial outlay of:",
+options:[
+"Rs.7.5 lakh crore over five years",
+"Rs.5 lakh crore over six years",
+"Rs.6 lakh crore over five years",
+"Rs.8 lakh crore over four years"
+],
+answer:0
+},
+
+{
+q:"Pradhan Mantri Krishi Sinchayee Yojana (PMKSY), which recently completed over ten years, was originally launched on:",
+options:[
+"1 July 2015",
+"15 August 2014",
+"2 October 2015",
+"26 January 2016"
+],
+answer:0
+},
+
+{
+q:"Which one of the following is NOT one of the four major components of the Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)?",
+options:[
+"Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+"Accelerated Irrigation Benefit Programme (AIBP)",
+"Har Khet Ko Pani (HKKP)",
+"Per Drop More Crop (PDMC)"
+],
+answer:0
+},
+
+{
+q:"The National Biodiversity Authority (NBA) notified Borjuli Site in Sonitpur district as a Biodiversity Heritage Site (BHS). Borjuli is located in which Indian State?",
+options:[
+"Assam",
+"Meghalaya",
+"Arunachal Pradesh",
+"Nagaland"
+],
+answer:0
+},
+
+{
+q:"India's first Private Point-in-Space (PinS) Instrument Approach Procedure for helicopter operations was approved for:",
+options:[
+"Undavalli Heliport, Amaravati",
+"Begumpet Airport, Hyderabad",
+"Kempegowda International Airport, Bengaluru",
+"Cochin International Airport, Kochi"
+],
+answer:0
+},
+
+{
+q:"India's first Private Point-in-Space (PinS) Instrument Approach Procedure for helicopter operations was jointly developed by the Airports Authority of India (AAI) and:",
+options:[
+"Directorate General of Civil Aviation (DGCA)",
+"Indian Air Force (IAF)",
+"Hindustan Aeronautics Limited (HAL)",
+"Airport Economic Regulatory Authority (AERA)"
+],
+answer:0
+},
+
+{
+q:"The Cabinet Committee on Economic Affairs (CCEA) approved two major highway projects worth approximately Rs.14,115 crore in Delhi and Uttar Pradesh. These projects align with which flagship initiative?",
+options:[
+"PM GatiShakti National Master Plan",
+"Bharatmala Pariyojana",
+"Smart Cities Mission",
+"National Infrastructure Pipeline"
+],
+answer:0
+},
+
+{
+q:"India's first indigenous tactical aerostat capable of surveillance up to about 20 km altitude has been jointly developed by IIT Delhi, DRDO and:",
+options:[
+"A domestic startup",
+"ISRO",
+"HAL",
+"BEL"
+],
+answer:0
+},
+
+{
+q:"The National Institution for Transforming India (NITI) Aayog released the report titled 'Strategic Roadmap for Making Ayurveda Global' in collaboration with:",
+options:[
+"PricewaterhouseCoopers (PwC)",
+"Deloitte",
+"KPMG",
+"EY"
+],
+answer:0
+},
+
+{
+q:"The 'Strategic Roadmap for Making Ayurveda Global' aims to develop Ayurveda into a globally recognised evidence-based healthcare system by:",
+options:[
+"2047",
+"2030",
+"2040",
+"2050"
+],
+answer:0
+},
+
+{
+q:"General Dhiraj Seth unveiled the 'VIJAY' transformation roadmap after assuming charge as the _____ Chief of the Army Staff (COAS).",
+options:[
+"31st",
+"30th",
+"32nd",
+"29th"
+],
+answer:0
+},
+
+{
+q:"The 'VIJAY' transformation roadmap of the Indian Army is aligned with which long-term modernization initiative?",
+options:[
+"Decade of Transformation (2023–2032)",
+"Vision 2047",
+"Integrated Theatre Command Mission",
+"Atmanirbhar Defence Vision 2035"
+],
+answer:0
+},
+
+{
+q:"Air India signed a Memorandum of Understanding (MoU) with SIA Engineering Company (SIAEC) primarily to strengthen collaboration in which sector?",
+options:[
+"Maintenance, Repair and Overhaul (MRO)",
+"Aircraft manufacturing",
+"Satellite navigation",
+"Airport privatization"
+],
+answer:0
+},
+
+{
+q:"Which Tata Group company signed an MoU with Singapore-based SIA Engineering Company (SIAEC) to strengthen India's Maintenance, Repair and Overhaul (MRO) ecosystem?",
+options:[
+"Air India",
+"Air India Express",
+"Vistara",
+"Tata Advanced Systems"
+],
+answer:0
+},
+
+{
+q:"The 11th edition of the Sustainable Development Report (SDR) 2026, released by the United Nations Sustainable Development Solutions Network (UNSDSN), ranked India at its highest-ever position among 167 countries. Which of the following correctly states India's rank and score in the report?",
+options:[
+"94th with a score of 68.3 out of 100",
+"96th with a score of 67.8 out of 100",
+"91st with a score of 69.4 out of 100",
+"98th with a score of 66.9 out of 100"
+],
+answer:0
+},
+
+{
+q:"According to the Sustainable Development Report (SDR) 2026 released by the United Nations Sustainable Development Solutions Network (UNSDSN), which country secured the first position globally?",
+options:[
+"Finland",
+"Sweden",
+"Denmark",
+"Norway"
+],
+answer:0
+},
+
+{
+q:"The International Telecommunication Union (ITU) launched the Artificial Intelligence (AI) for Good Global Commission with 44 founding members. Which of the following Indian business leaders was NOT among the founding members?",
+options:[
+"Kumar Mangalam Birla",
+"Mukesh Ambani",
+"Sunil Bharti Mittal",
+"Lakshmi N. Mittal"
+],
+answer:0
+},
+
+{
+q:"The Artificial Intelligence (AI) for Good Global Commission was launched by the International Telecommunication Union (ITU), which functions as:",
+options:[
+"A specialised agency of the United Nations headquartered in Geneva.",
+"A subsidiary body of the World Bank headquartered in Washington D.C.",
+"An autonomous agency of the G20 headquartered in Rome.",
+"A specialised body of UNESCO headquartered in Paris."
+],
+answer:0
+},
+
+{
+q:"The Asian Development Bank (ADB) approved a USD 230 million loan to modernise water supply and sanitation infrastructure in Chennai, Tamil Nadu. The project has been aligned with which flagship urban development mission?",
+options:[
+"Atal Mission for Rejuvenation and Urban Transformation (AMRUT) 2.0",
+"Smart Cities Mission",
+"Jal Jeevan Mission (Urban)",
+"Swachh Bharat Mission (Urban) 2.0"
+],
+answer:0
+},
+
+{
+q:"Under the Asian Development Bank (ADB)-assisted Chennai Water Supply and Sanitation Modernisation Project, approximately how many kilometres of pipelines will be constructed?",
+options:[
+"170 kilometres",
+"150 kilometres",
+"210 kilometres",
+"185 kilometres"
+],
+answer:0
+},
+
+{
+q:"Paytm Europe Payments S.A., the European arm of One97 Communications Limited, secured a Payment Institution (PI) licence from which financial regulator?",
+options:[
+"Commission de Surveillance du Secteur Financier (CSSF), Luxembourg",
+"European Central Bank (ECB)",
+"Financial Conduct Authority (FCA), United Kingdom",
+"Monetary Authority of Singapore (MAS)"
+],
+answer:0
+},
+
+{
+q:"The Payment Institution (PI) licence granted to Paytm Europe enables the company to provide regulated payment services across:",
+options:[
+"The European Economic Area (EEA)",
+"The Eurozone only",
+"The European Union (EU) member countries only",
+"The Schengen Area only"
+],
+answer:0
+},
+
+{
+q:"According to the Reserve Bank of India (RBI), Bank of Baroda (BoB) was penalised primarily for non-compliance relating to Know Your Customer (KYC) norms, Fair Practices Code and:",
+options:[
+"Charging interest rates higher than the contracted rates.",
+"Failure to maintain the Cash Reserve Ratio (CRR).",
+"Violation of Priority Sector Lending (PSL) targets.",
+"Delay in implementation of Basel III norms."
+],
+answer:0
+},
+
+{
+q:"The Reserve Bank of India (RBI) imposed a monetary penalty of Rs.63.6 lakh on which public sector bank for regulatory non-compliance?",
+options:[
+"Bank of Baroda",
+"Punjab National Bank",
+"Indian Bank",
+"Canara Bank"
+],
+answer:0
+},
+
+{
+q:"Reliance Foundation Founder and Chairperson Nita Ambani received the American Association of Physicians of Indian Origin (AAPI) Humanitarian Award during the 44th Annual Convention held in:",
+options:[
+"Tampa, Florida, United States",
+"Chicago, Illinois, United States",
+"New York City, United States",
+"Houston, Texas, United States"
+],
+answer:0
+},
+
+{
+q:"The 'Key to the City of Tampa', recently conferred upon Nita Ambani, is best described as:",
+options:[
+"A symbolic civic honour awarded to individuals for extraordinary contributions to humanity and society.",
+"A lifetime membership of the Tampa City Council.",
+"The highest civilian award of the State of Florida.",
+"An honorary doctorate conferred by the University of Tampa."
+],
+answer:0
+},
+
+{
+q:"Keiko Fujimori was declared the winner of Peru's Presidential Election 2026. She is scheduled to assume office on:",
+options:[
+"28 July 2026",
+"15 August 2026",
+"26 July 2026",
+"1 September 2026"
+],
+answer:0
+},
+
+{
+q:"Keiko Fujimori's election as President of Peru is significant because she becomes the country's:",
+options:[
+"10th President in a decade",
+"First woman President",
+"Youngest elected President",
+"First President elected through electronic voting"
+],
+answer:0
+},
+
+{
+q:"Rear Admiral (Retd.) C. Raghuram assumed charge as the Chairman and Managing Director (CMD) of Hindustan Shipyard Limited (HSL). Hindustan Shipyard Limited functions under which Ministry?",
+options:[
+"Ministry of Defence",
+"Ministry of Ports, Shipping and Waterways",
+"Ministry of Heavy Industries",
+"Ministry of Steel"
+],
+answer:0
+},
+
+{
+q:"Hindustan Shipyard Limited (HSL), headquartered at Visakhapatnam, Andhra Pradesh, has been accorded which status among Central Public Sector Enterprises (CPSEs)?",
+options:[
+"Miniratna Category-I",
+"Navratna",
+"Maharatna",
+"Schedule-A Enterprise"
+],
+answer:0
+},
+
+{
+q:"AgniKul Cosmos Private Limited signed a Memorandum of Understanding (MoU) with Finland-based ICEYE to jointly develop and operate an end-to-end ecosystem based on:",
+options:[
+"Synthetic Aperture Radar (SAR) Earth observation satellites",
+"Navigation satellites",
+"Geostationary communication satellites",
+"Human spaceflight missions"
+],
+answer:0
+},
+
+{
+q:"ICEYE, which entered into a partnership with AgniKul Cosmos, is headquartered in:",
+options:[
+"Espoo, Finland",
+"Helsinki, Finland",
+"Stockholm, Sweden",
+"Oslo, Norway"
+],
+answer:0
+},
+
+{
+q:"Researchers from the ICAR-Central Marine Fisheries Research Institute (CMFRI) discovered a new deep-sea fish species in the Arabian Sea. The newly discovered species has been named:",
+options:[
+"Cyttopsis indica",
+"Cyttopsis arabica",
+"Indodory keralaensis",
+"Arabidory indica"
+],
+answer:0
+},
+
+{
+q:"The newly discovered deep-sea fish species 'Cyttopsis indica' was found in the Arabian Sea off the coast of which Indian State?",
+options:[
+"Kerala",
+"Tamil Nadu",
+"Karnataka",
+"Goa"
+],
+answer:0
+},
+
+{
+q:"The 104th International Day of Cooperatives (CoopsDay) was observed on the first Saturday of July 2026 with which official theme?",
+options:[
+"Cooperatives for a Peaceful World",
+"Building Inclusive Cooperatives",
+"Cooperatives for Sustainable Growth",
+"Together through Cooperation"
+],
+answer:0
+},
+
+{
+q:"Adani Enterprises Limited (AEL) and International Resources Holding (IRH) signed a Memorandum of Understanding (MoU) with the Government of Odisha to establish an integrated aluminium project with a proposed investment of:",
+options:[
+"USD 11.5 billion",
+"USD 10.2 billion",
+"USD 12.8 billion",
+"USD 9.5 billion"
+],
+answer:0
+},
+
+{
+q:"The integrated aluminium project proposed by Adani Enterprises Limited (AEL) and International Resources Holding (IRH) in Odisha will be implemented through a joint venture with what equity participation ratio?",
+options:[
+"50:50",
+"60:40",
+"51:49",
+"75:25"
+],
+answer:0
+},
+
+{
+q:"The proposed integrated aluminium project in Odisha, jointly developed by Adani Enterprises Limited (AEL) and International Resources Holding (IRH), will involve an investment of approximately Rs.1.08 lakh crore, of which the first phase accounts for:",
+options:[
+"Rs.66,000 crore",
+"Rs.44,000 crore",
+"Rs.52,000 crore",
+"Rs.58,000 crore"
+],
+answer:0
+},
+
+{
+q:"Prime Minister Narendra Modi visited Rajasthan and Gujarat on 4 July 2026 to inaugurate and lay foundation stones for multiple development projects. What was the approximate total value of projects launched in Rajasthan during the visit?",
+options:[
+"Rs.1.06 lakh crore",
+"Rs.96,000 crore",
+"Rs.1.15 lakh crore",
+"Rs.89,500 crore"
+],
+answer:0
+},
+
+{
+q:"During his visit to Rajasthan, Prime Minister Narendra Modi inaugurated the newly developed terminal building at Jodhpur Airport, constructed at a cost of approximately:",
+options:[
+"Rs.480 crore",
+"Rs.520 crore",
+"Rs.450 crore",
+"Rs.600 crore"
+],
+answer:0
+},
+
+{
+q:"The UDAN scheme, highlighted during Prime Minister Narendra Modi's Rajasthan visit, is an acronym for:",
+options:[
+"Ude Desh ka Aam Nagrik",
+"Udaan for Domestic Air Navigation",
+"Unified Development of Aviation Network",
+"Urban Domestic Aviation Network"
+],
+answer:0
+},
+
+{
+q:"The primary objective of the UDAN (Ude Desh ka Aam Nagrik) Scheme launched in 2016 is to:",
+options:[
+"Provide affordable regional air connectivity to underserved and unserved airports.",
+"Promote international air travel from Tier-II cities.",
+"Subsidise aircraft manufacturing in India.",
+"Provide free air travel to students and senior citizens."
+],
+answer:0
+},
+
+{
+q:"Prime Minister Narendra Modi inaugurated the CG Semi Outsourced Semiconductor Assembly and Test (OSAT) facility during his Gujarat visit. The term OSAT stands for:",
+options:[
+"Outsourced Semiconductor Assembly and Test",
+"Optimised Semiconductor Analysis and Technology",
+"Operational Systems for Advanced Technology",
+"Offshore Semiconductor Application and Testing"
+],
+answer:0
+},
+
+{
+q:"The 29th National Conference on e-Governance (NCeG) was organised at the Rajasthan International Centre in Jaipur under the theme:",
+options:[
+"'Viksit Bharat 2047: AI-enabled, Data-driven & Secure Digital Governance'",
+"'Digital India through Artificial Intelligence and Cyber Security'",
+"'Transforming Governance through Emerging Technologies'",
+"'AI-powered Governance for Inclusive Growth'"
+],
+answer:0
+},
+
+{
+q:"The 29th National Conference on e-Governance (NCeG) 2026 adopted which declaration as its key outcome document?",
+options:[
+"Jaipur Declaration on e-Governance 2026",
+"Rajasthan Resolution on Digital Governance",
+"Viksit Bharat Governance Charter",
+"National AI Governance Framework 2026"
+],
+answer:0
+},
+
+{
+q:"At the National Conference on e-Governance (NCeG) 2026, how many Gold Awards were presented under the National Awards for e-Governance?",
+options:[
+"10",
+"8",
+"12",
+"9"
+],
+answer:0
+},
+
+{
+q:"The National Awards for e-Governance 2026 presented during the 29th National Conference on e-Governance included awards across how many categories?",
+options:[
+"7 categories",
+"5 categories",
+"6 categories",
+"8 categories"
+],
+answer:0
+},
+
+{
+q:"The 5th Executive Committee meeting of the Central Council for Research in Ayurvedic Sciences (CCRAS) was chaired by Vaidya Rajesh Kotecha, who serves as:",
+options:[
+"Secretary, Ministry of AYUSH",
+"Director General, CCRAS",
+"Chairperson, National Commission for Indian System of Medicine",
+"Union Minister of AYUSH"
+],
+answer:0
+},
+
+{
+q:"Which of the following was NOT among the three major initiatives launched during the 5th Executive Committee meeting of the Central Council for Research in Ayurvedic Sciences (CCRAS)?",
+options:[
+"National Ayurveda Accreditation Framework",
+"Research Methodology Textbook",
+"CCRAS PRAYATNA 2026–27",
+"CCRAS Digital Ecosystem Dashboard"
+],
+answer:0
+},
+
+{
+q:"The Central Council for Research in Ayurvedic Sciences (CCRAS), functioning under the Ministry of AYUSH, was established in:",
+options:[
+"1978",
+"1985",
+"1969",
+"1991"
+],
+answer:0
+},
+
+{
+q:"The Defence Acquisition Council (DAC), chaired by Defence Minister Rajnath Singh, granted Acceptance of Necessity (AoN) for defence acquisition proposals worth approximately:",
+options:[
+"Rs.52,000 crore",
+"Rs.48,500 crore",
+"Rs.55,000 crore",
+"Rs.60,000 crore"
+],
+answer:0
+},
+
+{
+q:"Among the systems approved by the Defence Acquisition Council (DAC) for the Indian Army was AKASH TARANG. This system is best described as:",
+options:[
+"An advanced Anti-Unmanned Aerial Vehicle (Anti-UAV) Electronic Warfare System",
+"A long-range ballistic missile system",
+"A battlefield communication satellite network",
+"An indigenous main battle tank protection suite"
+],
+answer:0
+},
+
+{
+q:"The Man-Portable Anti-Tank Guided Missile system approved under the Defence Acquisition Council's modernisation package is commonly abbreviated as:",
+options:[
+"MPATGM",
+"MATGS",
+"PATMS",
+"MPAGM"
+],
+answer:0
+},
+
+{
+q:"Which of the following missile systems approved for the Indian Army under the Defence Acquisition Council (DAC) modernisation plan is abbreviated as MRSAM?",
+options:[
+"Medium Range Surface-to-Air Missile",
+"Mobile Radar Surveillance and Attack Missile",
+"Medium Response Strategic Assault Missile",
+"Maritime Reconnaissance Surface Attack Missile"
+],
+answer:0
+},
+
+{
+q:"The Very Short Range Air Defence System approved under the Defence Acquisition Council's procurement proposals is commonly referred to as:",
+options:[
+"V-SHORADS",
+"VSRADS",
+"VSADS",
+"VSHADS"
+],
+answer:0
+},
+
+{
+q:"Which of the following systems was approved by the Defence Acquisition Council (DAC) specifically for strengthening the Indian Navy's operational capabilities?",
+options:[
+"Multi Influence Ground Mines (MIGM)",
+"AKASH TARANG",
+"V-SHORADS",
+"MPATGM"
+],
+answer:0
+},
+
+{
+q:"The Naval Shipborne Unmanned Aerial Systems approved by the Defence Acquisition Council for the Indian Navy are commonly abbreviated as:",
+options:[
+"NSUAS",
+"NSUAV",
+"NSAUS",
+"NUSAS"
+],
+answer:0
+},
+
+{
+q:"The Land-Based Testing Facility approved under the Defence Acquisition Council's procurement package is primarily associated with the:",
+options:[
+"Indian Navy",
+"Indian Army",
+"Indian Air Force",
+"Coast Guard"
+],
+answer:0
+},
+
+{
+q:"The 16th India–Japan Annual Summit held in New Delhi during the visit of Japanese Prime Minister Sanae Takaichi marked the continuation of a bilateral summit mechanism that began in:",
+options:[
+"2006",
+"2008",
+"2004",
+"2010"
+],
+answer:0
+},
+
+{
+q:"Japanese Prime Minister Sanae Takaichi paid a three-day official visit to India from 1–3 July 2026 primarily to participate in:",
+options:[
+"The 16th India–Japan Annual Summit",
+"The India–Japan Defence Ministers' Dialogue",
+"The India–Japan Technology Partnership Forum",
+"The Indo-Pacific Economic Ministers' Meeting"
+],
+answer:0
+},
+
+{
+q:"During the visit of Japanese Prime Minister Sanae Takaichi, the leaders announced how many key outcomes under the India–Japan partnership framework?",
+options:[
+"16",
+"12",
+"18",
+"20"
+],
+answer:0
+},
+
+{
+q:"The 'Strategic Roadmap for Making Ayurveda Global' released by NITI Aayog is structured around three major pillars. Which of the following correctly identifies those pillars?",
+options:[
+"Availability, Acceptability and Propagation",
+"Accessibility, Affordability and Awareness",
+"Research, Regulation and Reach",
+"Innovation, Integration and Internationalisation"
+],
+answer:0
+},
+
+{
+q:"The 'Strategic Roadmap for Making Ayurveda Global' was formally launched by Dr. Ashok Kumar Lahiri in his capacity as:",
+options:[
+"Vice Chairman of NITI Aayog",
+"Chairperson of NITI Aayog",
+"CEO of NITI Aayog",
+"Union Minister of AYUSH"
+],
+answer:0
+},
+
+{
+q:"The National Institution for Transforming India (NITI) Aayog prepared the 'Strategic Roadmap for Making Ayurveda Global' in collaboration with which global professional services firm?",
+options:[
+"PricewaterhouseCoopers (PwC)",
+"Deloitte",
+"Ernst & Young (EY)",
+"KPMG"
+],
+answer:0
+},
+
+{
+q:"The 'Strategic Roadmap for Making Ayurveda Global' released by NITI Aayog aligns with which long-term national vision of the Government of India?",
+options:[
+"Viksit Bharat@2047",
+"Amrit Kaal Vision 2035",
+"National Health Vision 2040",
+"Digital India 2030"
+],
+answer:0
+},
+
+{
+q:"The Ministry of AYUSH derives its name from the systems of medicine it administers. Which of the following correctly expands the abbreviation AYUSH?",
+options:[
+"Ayurveda, Yoga & Naturopathy, Unani, Siddha and Homoeopathy",
+"Ayurveda, Yoga, Unani, Siddha and Home Science",
+"Ayurveda, Yoga, Universal Medicine, Siddha and Homoeopathy",
+"Ayurveda, Yoga, Unani, Scientific Medicine and Homoeopathy"
+],
+answer:0
+},
+
+{
+q:"General Dhiraj Seth assumed charge as the 31st Chief of the Army Staff (COAS) of the Indian Army. Which of the following words does the letter 'J' represent in the VIJAY transformation roadmap unveiled by him?",
+options:[
+"Jointness and Integration",
+"Justice",
+"Joint Operations",
+"Judicial Reforms"
+],
+answer:0
+},
+
+{
+q:"In the VIJAY transformation roadmap unveiled by General Dhiraj Seth, the letter 'Y' signifies:",
+options:[
+"Yodha First",
+"Youth Leadership",
+"Year-round Readiness",
+"Yield through Technology"
+],
+answer:0
+},
+
+{
+q:"The VIJAY roadmap unveiled by the Chief of the Army Staff (COAS) aims primarily to transform the Indian Army into:",
+options:[
+"A technology-driven, future-ready force.",
+"A fully volunteer-based force.",
+"A UN-led multinational force.",
+"A cyber-only warfare command."
+],
+answer:0
+},
+
+{
+q:"Air India signed a Memorandum of Understanding (MoU) with SIA Engineering Company (SIAEC). SIA Engineering Company is a part of which aviation group?",
+options:[
+"Singapore Airlines Group",
+"Emirates Group",
+"Lufthansa Group",
+"Qantas Group"
+],
+answer:0
+},
+
+{
+q:"According to the Air India–SIA Engineering Company (SIAEC) agreement, Singapore Airlines Group currently holds approximately what percentage stake in Air India?",
+options:[
+"25.1%",
+"24.0%",
+"26.5%",
+"20.0%"
+],
+answer:0
+},
+
+{
+q:"Air India, which signed an MoU with SIA Engineering Company (SIAEC), originally commenced operations in 1932 under which name?",
+options:[
+"Tata Airlines",
+"Indian National Airways",
+"Air Hind",
+"Bharat Airways"
+],
+answer:0
+},
+
+{
+q:"Air India, after being nationalised in 1953, officially returned to which business group in 2022?",
+options:[
+"Tata Group",
+"Reliance Group",
+"Adani Group",
+"Mahindra Group"
+],
+answer:0
+},
+
+
+{
+q:"The 16th India–Japan Annual Summit was held in New Delhi during the official visit of Prime Minister Sanae Takaichi. What is the capital and official currency of Japan?",
+options:[
+"Tokyo – Japanese Yen (JPY)",
+"Osaka – Japanese Yen (JPY)",
+"Tokyo – Japanese Dollar (JYD)",
+"Kyoto – Yen"
+],
+answer:0
+},
+
+{
+q:"The annual bilateral summit between the Prime Ministers of India and Japan, whose 16th edition was held in 2026, commenced in:",
+options:[
+"2006",
+"2008",
+"2005",
+"2010"
+],
+answer:0
+},
+
+{
+q:"The Asian Development Bank (ADB), which approved a USD 230 million loan for Chennai's water supply and sanitation modernisation project, is headquartered in:",
+options:[
+"Manila, Philippines",
+"Singapore",
+"Bangkok, Thailand",
+"Jakarta, Indonesia"
+],
+answer:0
+},
+
+{
+q:"Which of the following correctly states the year of establishment of the Asian Development Bank (ADB)?",
+options:[
+"1966",
+"1945",
+"1958",
+"1972"
+],
+answer:0
+},
+
+{
+q:"The Atal Mission for Rejuvenation and Urban Transformation (AMRUT) 2.0, under which the ADB-assisted Chennai project has been aligned, was launched in:",
+options:[
+"October 2021",
+"January 2022",
+"October 2020",
+"April 2021"
+],
+answer:0
+},
+
+{
+q:"Paytm Europe Payments S.A., which recently obtained a Payment Institution (PI) licence, is the European arm of:",
+options:[
+"One97 Communications Limited",
+"Paytm Payments Bank Limited",
+"Paytm Money Limited",
+"Paytm Insurance Broking Private Limited"
+],
+answer:0
+},
+
+{
+q:"The headquarters of Paytm, whose European subsidiary recently secured a Payment Institution licence in Luxembourg, is located at:",
+options:[
+"Noida, Uttar Pradesh",
+"Gurugram, Haryana",
+"Bengaluru, Karnataka",
+"Mumbai, Maharashtra"
+],
+answer:0
+},
+
+{
+q:"The Payment Institution (PI) licence obtained by Paytm Europe enables regulated payment services across the European Economic Area (EEA). The EEA presently consists of:",
+options:[
+"30 countries",
+"27 countries",
+"31 countries",
+"29 countries"
+],
+answer:0
+},
+
+{
+q:"The Commission de Surveillance du Secteur Financier (CSSF), which granted a Payment Institution licence to Paytm Europe, functions as the financial regulator of:",
+options:[
+"Luxembourg",
+"Belgium",
+"Switzerland",
+"Netherlands"
+],
+answer:0
+},
+
+{
+q:"The Reserve Bank of India (RBI) imposed a penalty on GIC Housing Finance Limited primarily for deficiencies relating to compliance with:",
+options:[
+"Know Your Customer (KYC) guidelines",
+"Capital Adequacy Ratio (CAR) norms",
+"Priority Sector Lending (PSL) targets",
+"Prompt Corrective Action (PCA) norms"
+],
+answer:0
+},
+
+{
+q:"GIC Housing Finance Limited, penalised recently by the Reserve Bank of India (RBI), is a subsidiary of which organisation?",
+options:[
+"General Insurance Corporation of India (GIC Re)",
+"Life Insurance Corporation of India (LIC)",
+"New India Assurance Company Limited",
+"Agriculture Insurance Company of India"
+],
+answer:0
+},
+
+{
+q:"The Reserve Bank of India (RBI), which imposed penalties on Bank of Baroda and GIC Housing Finance, was established on 1 April 1935 and nationalised on:",
+options:[
+"1 January 1949",
+"26 January 1950",
+"15 August 1947",
+"1 April 1952"
+],
+answer:0
+},
+
+{
+q:"Sunil Bharti Mittal, included among the founding members of the AI for Good Global Commission, is the Founder and Chairman of:",
+options:[
+"Bharti Enterprises Limited",
+"Bharti Airtel Limited",
+"OneWeb Global",
+"Indus Towers Limited"
+],
+answer:0
+},
+
+{
+q:"Lakshmi N. Mittal, one of the Indian founding members of the AI for Good Global Commission, serves as Executive Chairman of:",
+options:[
+"ArcelorMittal S.A.",
+"Tata Steel Limited",
+"JSW Steel Limited",
+"Vedanta Resources Limited"
+],
+answer:0
+},
+
+{
+q:"Reliance Foundation, whose Founder and Chairperson Nita Ambani recently received the AAPI Humanitarian Award, was established in:",
+options:[
+"2010",
+"2005",
+"2012",
+"2008"
+],
+answer:0
+},
+
+{
+q:"The American Association of Physicians of Indian Origin (AAPI), which conferred its highest humanitarian honour on Nita Ambani, was established in:",
+options:[
+"1982",
+"1975",
+"1990",
+"1988"
+],
+answer:0
+},
+
+{
+q:"The headquarters of the American Association of Physicians of Indian Origin (AAPI) is located in:",
+options:[
+"Illinois, United States",
+"Texas, United States",
+"California, United States",
+"Florida, United States"
+],
+answer:0
+},
+
+{
+q:"Peru, where Keiko Fujimori won the Presidential Election 2026, has which of the following as its capital city and official currency respectively?",
+options:[
+"Lima – Peruvian Sol (PEN)",
+"Lima – Peso (PEN)",
+"Arequipa – Peruvian Sol (PEN)",
+"Cusco – Peso (PSC)"
+],
+answer:0
+},
+
+{
+q:"Rear Admiral (Retd.) C. Raghuram, who assumed charge as Chairman and Managing Director (CMD) of Hindustan Shipyard Limited (HSL), was awarded which distinguished military honour in 2017?",
+options:[
+"Vishisht Seva Medal (VSM)",
+"Ati Vishisht Seva Medal (AVSM)",
+"Kirti Chakra",
+"Param Vishisht Seva Medal (PVSM)"
+],
+answer:0
+},
+
+{
+q:"Prior to becoming CMD of Hindustan Shipyard Limited (HSL), Rear Admiral (Retd.) C. Raghuram served in which important naval appointment?",
+options:[
+"Assistant Chief of Material",
+"Vice Chief of Naval Staff",
+"Chief of Personnel",
+"Flag Officer Naval Aviation"
+],
+answer:0
+},
+
+{
+q:"AgniKul Cosmos Private Limited, which signed an MoU with ICEYE for development of a Synthetic Aperture Radar (SAR) ecosystem, is headquartered in:",
+options:[
+"Chennai, Tamil Nadu",
+"Bengaluru, Karnataka",
+"Hyderabad, Telangana",
+"Thiruvananthapuram, Kerala"
+],
+answer:0
+},
+
+
+{
+q:"The abbreviation SAR, frequently used in Earth observation and remote sensing, stands for:",
+options:[
+"Synthetic Aperture Radar",
+"Satellite Aperture Receiver",
+"Space-based Atmospheric Radar",
+"Systematic Aerial Reconnaissance"
+],
+answer:0
+},
+
+{
+q:"Synthetic Aperture Radar (SAR) technology, which AgniKul Cosmos and ICEYE aim to promote, is particularly valued because it enables:",
+options:[
+"All-weather, day-and-night Earth observation",
+"Only daytime high-resolution imaging",
+"Only maritime navigation support",
+"Only weather forecasting applications"
+],
+answer:0
+},
+
+{
+q:"The newly discovered fish species Cyttopsis indica was identified by researchers of the Central Marine Fisheries Research Institute (CMFRI). CMFRI is headquartered at:",
+options:[
+"Kochi, Kerala",
+"Mangaluru, Karnataka",
+"Chennai, Tamil Nadu",
+"Visakhapatnam, Andhra Pradesh"
+],
+answer:0
+},
+
+{
+q:"The Central Marine Fisheries Research Institute (CMFRI) functions under which apex agricultural research organisation of India?",
+options:[
+"Indian Council of Agricultural Research (ICAR)",
+"Council of Scientific and Industrial Research (CSIR)",
+"Indian Council of Medical Research (ICMR)",
+"National Fisheries Development Board (NFDB)"
+],
+answer:0
+},
+
+{
+q:"The Indian Council of Agricultural Research (ICAR), under which CMFRI functions, was established in:",
+options:[
+"1929",
+"1947",
+"1935",
+"1951"
+],
+answer:0
+},
+
+{
+q:"The Indian Council of Agricultural Research (ICAR) operates under which Ministry of the Government of India?",
+options:[
+"Ministry of Agriculture and Farmers Welfare",
+"Ministry of Fisheries, Animal Husbandry and Dairying",
+"Ministry of Food Processing Industries",
+"Ministry of Rural Development"
+],
+answer:0
+},
+
+{
+q:"The International Day of Cooperatives (CoopsDay), observed annually on the first Saturday of July, was first celebrated on:",
+options:[
+"7 July 1923",
+"1 July 1945",
+"5 July 1950",
+"7 July 1930"
+],
+answer:0
+},
+
+{
+q:"The headquarters of NITI Aayog, which released the Strategic Roadmap for Making Ayurveda Global, is located in:",
+options:[
+"New Delhi",
+"Mumbai",
+"Ahmedabad",
+"Bengaluru"
+],
+answer:0
+},
+
+{
+q:"NITI Aayog, which replaced the Planning Commission, came into existence on:",
+options:[
+"1 January 2015",
+"15 August 2014",
+"26 January 2015",
+"2 October 2014"
+],
+answer:0
+},
+
+{
+q:"State Bank of India (SBI) acquired an additional equity stake in Receivables Data Centre Limited (RDCL) from the National Housing Bank (NHB). Following the transaction, SBI's shareholding in RDCL increased to:",
+options:[
+"40%",
+"39%",
+"45%",
+"49%"
+],
+answer:0
+},
+
+{
+q:"After State Bank of India (SBI) acquired additional equity in Receivables Data Centre Limited (RDCL), the shareholding of the National Housing Bank (NHB) reduced to:",
+options:[
+"29%",
+"30%",
+"25%",
+"35%"
+],
+answer:0
+},
+
+{
+q:"Receivables Data Centre Limited (RDCL), in which SBI acquired an additional stake, primarily functions as:",
+options:[
+"An information utility for receivables financing under the Trade Receivables Discounting System (TReDS).",
+"A housing finance company regulated by NHB.",
+"A credit rating agency for MSMEs.",
+"A payment aggregator licensed by RBI."
+],
+answer:0
+},
+
+{
+q:"The Indian Space Research Organisation (ISRO) successfully carried out the Safe Landing Experiment (SOLVE) to validate technologies required for the Gaganyaan Mission. The abbreviation SOLVE stands for:",
+options:[
+"Sub-Orbital Launch Vehicle for Experiments",
+"Spacecraft Orbital Landing Validation Exercise",
+"Strategic Orbital Launch Verification Experiment",
+"Space Operations Landing Validation Engine"
+],
+answer:0
+},
+
+{
+q:"The Safe Landing Experiment (SOLVE) conducted by ISRO was primarily intended to validate landing systems for which flagship human spaceflight programme?",
+options:[
+"Gaganyaan Mission",
+"Chandrayaan-4",
+"Aditya-L1",
+"SPADEX Mission"
+],
+answer:0
+},
+
+{
+q:"The Safe Landing Experiment (SOLVE) conducted by ISRO involved dropping a test article from an altitude of approximately:",
+options:[
+"10–17 km",
+"2–5 km",
+"20–25 km",
+"35–40 km"
+],
+answer:0
+},
+
+{
+q:"The Safe Landing Experiment (SOLVE) was carried out from the Satish Dhawan Space Centre (SDSC-SHAR), which is located at:",
+options:[
+"Sriharikota, Andhra Pradesh",
+"Mahendragiri, Tamil Nadu",
+"Thumba, Kerala",
+"Ahmedabad, Gujarat"
+],
+answer:0
+},
+
+{
+q:"Which team emerged as the champions of the ICC Women's T20 World Cup 2026?",
+options:[
+"Australia",
+"England",
+"India",
+"South Africa"
+],
+answer:0
+},
+
+{
+q:"Who finished as the runners-up in the ICC Women's T20 World Cup 2026?",
+options:[
+"England",
+"Australia",
+"India",
+"New Zealand"
+],
+answer:0
+},
+
+{
+q:"Beth Mooney, who played a key role in Australia's title-winning campaign, represents which country in international cricket?",
+options:[
+"Australia",
+"England",
+"South Africa",
+"New Zealand"
+],
+answer:0
+},
+
+{
+q:"Vaibhav Sooryavanshi created history by becoming the youngest cricketer to debut in international cricket for India at the age of:",
+options:[
+"15 years 96 days ",
+"15 years 99 days",
+"15 years 89 days",
+"15 years 91 days"
+],
+answer:1
+},
+
+{
+q:"Vaibhav Sooryavanshi broke the long-standing Indian record previously held by:",
+options:[
+"Sachin Tendulkar",
+"Virat Kohli",
+"Rohit Sharma",
+"Yuvraj Singh"
+],
+answer:0
+},
+
+{
+q:"Renowned Pandavani exponent Teejan Bai, who was in the news recently, belongs to which Indian State?",
+options:[
+"Chhattisgarh",
+"Madhya Pradesh",
+"Odisha",
+"Jharkhand"
+],
+answer:0
+},
+
+{
+q:"Teejan Bai is internationally known for performing which traditional folk art form?",
+options:[
+"Pandavani",
+"Nautanki",
+"Yakshagana",
+"Tamasha"
+],
+answer:0
+},
+
+{
+q:"India and Mali discussed strengthening bilateral trade under the Duty-Free Tariff Preference (DFTP) Scheme. The capital city of Mali is:",
+options:[
+"Bamako",
+"Niamey",
+"Dakar",
+"Ouagadougou"
+],
+answer:0
+},
+
+{
+q:"The official currency of Mali is:",
+options:[
+"West African CFA Franc",
+"Malian Dinar",
+"Franc CFA BCEAO",
+"Central African CFA Franc"
+],
+answer:0
+},
+
+{
+q:"Tshering Choden, who was recently in the news, successfully climbed Mount Elbrus. Mount Elbrus is located in:",
+options:[
+"Russia",
+"Kazakhstan",
+"Georgia",
+"Armenia"
+],
+answer:0
+},
+
+{
+q:"Mount Elbrus, recently climbed by Tshering Choden, is recognised as:",
+options:[
+"The highest peak in Europe",
+"The highest peak in Asia",
+"The highest volcano in Africa",
+"The highest peak in South America"
+],
+answer:0
+},
+
+{
+q:"According to the latest data mentioned in the source, India currently has how many notified Tiger Reserves?",
+options:[
+"58",
+"57",
+"56",
+"60"
+],
+answer:0
+},
+
+{
+q:"Project Tiger, one of India's flagship wildlife conservation programmes, was launched in:",
+options:[
+"1973",
+"1972",
+"1975",
+"1980"
+],
+answer:0
+},
+
+{
+q:"The National Tiger Conservation Authority (NTCA), responsible for overseeing Tiger Reserves in India, functions under which Ministry?",
+options:[
+"Ministry of Environment, Forest and Climate Change",
+"Ministry of Agriculture and Farmers Welfare",
+"Ministry of Tribal Affairs",
+"Ministry of Earth Sciences"
+],
+answer:0
+},
+
+{
+q:"The Defence Procurement Framework (DFP) 2026 aims primarily to:",
+options:[
+"Strengthen indigenous defence procurement and streamline acquisition procedures.",
+"Promote exports of agricultural machinery.",
+"Create a unified digital payment platform for defence personnel.",
+"Establish a new military pension system."
+],
+answer:0
+},
+
+{
+q:"The Defence Procurement Framework (DFP) 2026 is expected to support the Government of India's broader vision of:",
+options:[
+"Atmanirbhar Bharat in Defence Manufacturing",
+"Digital India",
+"Startup India",
+"Skill India"
+],
+answer:0
+},
+
+{
+q:"The Defence Research and Development Organisation (DRDO), closely associated with India's indigenous defence technologies, functions under which Ministry?",
+options:[
+"Ministry of Defence",
+"Ministry of Home Affairs",
+"Ministry of Science and Technology",
+"Ministry of Heavy Industries"
+],
+answer:0
+},
+
+{
+q:"The Defence Research and Development Organisation (DRDO) was established in:",
+options:[
+"1958",
+"1962",
+"1948",
+"1971"
+],
+answer:0
+},
+
+{
+q:"The AI for Good Global Commission, launched by the International Telecommunication Union (ITU), was constituted with what primary objective?",
+options:[
+"To accelerate the safe, inclusive and responsible adoption of Artificial Intelligence (AI) for achieving the Sustainable Development Goals (SDGs).",
+"To establish a global licensing authority for Artificial Intelligence applications.",
+"To regulate cryptocurrency transactions using Artificial Intelligence technologies.",
+"To create a common defence framework based on Artificial Intelligence among G20 countries."
+],
+answer:0
+},
+
+{
+q:"Which of the following best describes the significance of the AI for Good Global Commission launched by the International Telecommunication Union (ITU)?",
+options:[
+"It brings together global leaders from governments, industry, academia and civil society to guide AI for public good.",
+"It exclusively regulates Artificial Intelligence startups operating in developing countries.",
+"It functions as the global licensing authority for generative AI applications.",
+"It monitors cross-border digital payment systems using Artificial Intelligence."
+],
+answer:0
+},
+
+{
+q:"The Asian Development Bank (ADB) approved a USD 230 million loan for Chennai's water supply and sanitation project. Which implementing agency is responsible for executing this project?",
+options:[
+"Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB)",
+"Tamil Nadu Water Supply and Drainage Board (TWAD)",
+"National Mission for Clean Ganga (NMCG)",
+"Central Public Health and Environmental Engineering Organisation (CPHEEO)"
+],
+answer:0
+},
+
+{
+q:"The Chennai Water Supply and Sanitation Modernisation Project financed by the Asian Development Bank (ADB) aims to improve water security primarily through:",
+options:[
+"Modernisation of distribution infrastructure and reduction of non-revenue water losses.",
+"Construction of new hydroelectric power stations.",
+"Expansion of inland waterways for drinking water transport.",
+"Replacement of desalination plants with groundwater extraction."
+],
+answer:0
+},
+
+{
+q:"The partnership between AgniKul Cosmos and Finland-based ICEYE is expected to strengthen India's capabilities primarily in which emerging space sector?",
+options:[
+"Commercial Earth Observation using Synthetic Aperture Radar (SAR) satellite constellations.",
+"Deep-space human exploration missions.",
+"Satellite navigation and positioning services.",
+"Reusable crewed launch vehicles."
+],
+answer:0
+},
+
+{
+q:"The Memorandum of Understanding (MoU) between Air India and Singapore-based SIA Engineering Company (SIAEC) is expected to primarily support India's vision of becoming a:",
+options:[
+"Global Maintenance, Repair and Overhaul (MRO) hub.",
+"Global aircraft manufacturing hub.",
+"Global aviation financing centre.",
+"Global airport privatization leader."
+],
+answer:0
+},
+
+{
+q:"The Sustainable Development Report (SDR) 2026 highlighted India's continued progress in achieving the Sustainable Development Goals (SDGs). Which organisation annually publishes this report?",
+options:[
+"United Nations Sustainable Development Solutions Network (UNSDSN)",
+"United Nations Development Programme (UNDP)",
+"United Nations Environment Programme (UNEP)",
+"World Economic Forum (WEF)"
+],
+answer:0
+},
+
+{
+q:"The newly discovered deep-sea fish species 'Cyttopsis indica' highlights the importance of marine biodiversity exploration in which water body?",
+options:[
+"Arabian Sea",
+"Bay of Bengal",
+"Indian Ocean",
+"Laccadive Sea"
+],
+answer:0
+},
+
+{
+q:"The discovery of the deep-sea fish species 'Cyttopsis indica' is expected to contribute primarily towards:",
+options:[
+"Strengthening India's marine biodiversity database and taxonomic research.",
+"Expanding commercial marine fisheries exports immediately.",
+"Developing deep-sea mineral exploration technologies.",
+"Establishing a marine defence surveillance network."
+],
+answer:0
+},
+
+{
+q:"The AI for Good Global Commission announced by the International Telecommunication Union (ITU) consists of how many founding members representing governments, industries and academic institutions worldwide?",
+options:[
+"44",
+"40",
+"42",
+"48"
+],
+answer:0
+},
+
+{
+q:"The Asian Development Bank (ADB)-supported Chennai Water Supply and Sanitation Modernisation Project is expected to primarily benefit which of the following sectors?",
+options:[
+"Urban drinking water supply and sewerage infrastructure.",
+"National highway connectivity.",
+"Renewable energy transmission.",
+"Port-led industrial development."
+],
+answer:0
+},
+
+];
+
+
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 2700;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
